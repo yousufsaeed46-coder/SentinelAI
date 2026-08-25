@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features — SentinelAI</title>
+<meta name="description" content="SentinelAI's six tabs in detail: Scope & Authorization, Recon Pipeline & Logs, Target Tree, Findings & Reports, Report History, and Chat with Report — plus the full tool arsenal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="prompt">&gt;</span> SentinelAI<span class="cursor"></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-idx="01">Home</a></li>
+      <li><a href="about.html" data-idx="02">About</a></li>
+      <li><a href="features.html" class="active" data-idx="03">Features</a></li>
+      <li><a href="install.html" data-idx="04">Installation</a></li>
+      <li><a href="download.html" data-idx="05">Download</a></li>
+      <li><a href="faq.html" data-idx="06">Safety &amp; FAQ</a></li>
+    </ul>
+    <div class="nav-cta">
+      <span class="status-chip"><span class="dot"></span>local-ai · offline-first</span>
+      <a href="download.html" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span class="full">Download</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="container page-hero">
+  <span class="eyebrow">features</span>
+  <h1>Six tabs. Every one earns its place.</h1>
+  <p class="lead">This is the actual tab layout of the app, not a marketing summary of it.</p>
+</section>
+
+<!-- ============ SIX TABS ============ -->
+<section class="section container">
+
+  <div class="tab-card">
+    <div class="tab-num">01</div>
+    <div>
+      <span class="pill pill-low" style="margin-bottom:10px;">Scope &amp; Authorization</span>
+      <h3>Where every run starts</h3>
+      <p>Enter 1–20 target domains — one per line or comma-separated — confirm authorization for those targets, optionally run a "Check My Setup" health check, then hit <strong style="color:var(--text);">🚀 Start Full Assessment (1-Click)</strong>.</p>
+      <ul class="detail-list">
+        <li>Accepts up to 20 domains per run, mixed input format</li>
+        <li>Authorization confirmation is required before the button unlocks</li>
+        <li>"Check My Setup" runs dependency diagnostics without leaving the tab</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-card">
+    <div class="tab-num">02</div>
+    <div>
+      <span class="pill pill-medium" style="margin-bottom:10px;">Recon Pipeline &amp; Logs</span>
+      <h3>Watch all four stages, live</h3>
+      <p>An overall assessment status bar tracks all four stages end-to-end, with individual step progress bars, hover tooltips (ⓘ) explaining what each step is doing, and a live log feed underneath.</p>
+      <div style="margin-top:16px; padding:16px 18px; background:var(--bg-raised); border:1px solid var(--border); border-radius:var(--radius-sm);">
+        <div class="stage-row">
+          <span class="stage-label">Recon <span class="stage-info" title="subfinder, amass, assetfinder, httpx, ffuf, gau, waybackurls, arjun, gf">ⓘ</span></span>
+          <div class="stage-bar"><div class="stage-fill" data-target-width="100%"></div></div>
+          <span class="stage-pct">100%</span>
+        </div>
+        <div class="stage-row">
+          <span class="stage-label">AI Triage <span class="stage-info" title="local Ollama model ranks discovered assets">ⓘ</span></span>
+          <div class="stage-bar"><div class="stage-fill" data-target-width="100%"></div></div>
+          <span class="stage-pct">100%</span>
+        </div>
+        <div class="stage-row">
+          <span class="stage-label">Vuln Scan <span class="stage-info" title="nmap, nikto, sqlmap --dbs, wafw00f, xsstrike, oralyzer, dalfox">ⓘ</span></span>
+          <div class="stage-bar"><div class="stage-fill" data-target-width="64%"></div></div>
+          <span class="stage-pct">64%</span>
+        </div>
+        <div class="stage-row">
+          <span class="stage-label">Report <span class="stage-info" title="HTML + PDF export with JSON manifest">ⓘ</span></span>
+          <div class="stage-bar"><div class="stage-fill" data-target-width="0%"></div></div>
+          <span class="stage-pct">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-card">
+    <div class="tab-num">03</div>
+    <div>
+      <span class="pill pill-critical" style="margin-bottom:10px;">Target Tree</span>
+      <h3>Everything discovered, auto-ranked</h3>
+      <p>Every discovered asset — subdomains, ffuf hits, gau/waybackurls URLs, gf-pattern matches, arjun params, JS-mapped endpoints — is auto-ranked CRITICAL / HIGH / MEDIUM / LOW.</p>
+      <ul class="detail-list">
+        <li>Filterable by severity, live search across all assets</li>
+        <li>Single-click export of the current tree</li>
+        <li>"Previously scanned targets" dropdown reloads past targets without rescanning</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-card">
+    <div class="tab-num">04</div>
+    <div>
+      <span class="pill pill-high" style="margin-bottom:10px;">Findings &amp; Reports</span>
+      <h3>From confirmed finding to deliverable</h3>
+      <p>Confirmed findings collect here, ready to export to HTML or PDF — formatted output you can attach to a bounty submission or hand off as an engagement deliverable.</p>
+    </div>
+  </div>
+
+  <div class="tab-card">
+    <div class="tab-num">05</div>
+    <div>
+      <span class="pill pill-low" style="margin-bottom:10px;">Report History</span>
+      <h3>Nothing gets lost between sessions</h3>
+      <p>Every exported report is saved with a timestamp and a JSON manifest — target, generated time, finding counts. The tab is searchable, and any report reopens with a double-click.</p>
+      <ul class="detail-list">
+        <li>Persists across sessions — close the app, come back later, it's still there</li>
+        <li>Search by target name or date</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tab-card">
+    <div class="tab-num">06</div>
+    <div>
+      <span class="pill pill-medium" style="margin-bottom:10px;">Chat with Report</span>
+      <h3>Ask your report questions</h3>
+      <p>An in-app chat tab lets you ask questions about a generated report directly — "which findings are internet-facing," "summarize the critical ones" — without re-reading the whole document by hand.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ SEVERITY BADGES ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">how findings are ranked</span>
+      <h2>Four severity levels, used everywhere</h2>
+      <p>The same badges appear in the Target Tree, Findings &amp; Reports, and exported reports — one ranking language throughout the app.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card">
+        <span class="pill pill-critical" style="margin-bottom:12px;">critical</span>
+        <p>Exposed secrets, unauthenticated admin access, exploitable injection points — needs attention now.</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-high" style="margin-bottom:12px;">high</span>
+        <p>Serious exposure with a plausible path to impact — exposed .git, verbose stack traces, known-vulnerable endpoints.</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-medium" style="margin-bottom:12px;">medium</span>
+        <p>Weak configuration or missing hardening — outdated TLS ciphers, missing security headers, no WAF detected.</p>
+      </div>
+      <div class="card">
+        <span class="pill pill-low" style="margin-bottom:12px;">low</span>
+        <p>Informational — banner disclosure, verbose but non-sensitive server responses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BATCH SCANNING ============ -->
+<section class="section container">
+  <div class="grid grid-2" style="align-items:center; gap:56px;">
+    <div>
+      <span class="eyebrow">throughput</span>
+      <h2 style="margin-top:12px;">Batch scanning, explained</h2>
+      <p style="margin-top:14px;">Queue up to 20 target domains in a single run. Each target gets its own workspace, its own findings, and its own report — nothing is merged or overwritten between targets.</p>
+      <p style="margin-top:10px;">Progress is tracked in the live log with "(2/5)"-style position markers, so you always know which target is running and how many are left. The Stop button cancels the run — including any targets still queued but not yet started, not just the one in progress.</p>
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar"><span class="terminal-dot r"></span><span class="terminal-dot y"></span><span class="terminal-dot g"></span><span class="terminal-title">batch queue</span><span class="terminal-live"><span class="dot"></span>4 queued</span></div>
+      <div class="terminal-body">
+        <div class="ok">[1/5] corp-example.com        ✓ complete</div>
+        <div class="p" style="margin:0;">[2/5] staging.corp-example.com   running…</div>
+        <div class="out">[3/5] api.corp-example.com       queued</div>
+        <div class="out">[4/5] partner-example.net        queued</div>
+        <div class="out">[5/5] mail.corp-example.com       queued</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOOL ARSENAL ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">tool arsenal</span>
+      <h2>Real CLI tools underneath, not a black box</h2>
+      <p>SentinelAI orchestrates these tools through the safety choke point described on the <a href="about.html" style="color:var(--accent);">About page</a> — nothing here runs unsupervised.</p>
+    </div>
+
+    <div class="tool-group">
+      <h4>Recon / subdomain enumeration</h4>
+      <div class="chip-row">
+        <span class="tool-chip">subfinder</span><span class="tool-chip">amass</span><span class="tool-chip">assetfinder</span>
+      </div>
+    </div>
+    <div class="tool-group">
+      <h4>Live host probing</h4>
+      <div class="chip-row"><span class="tool-chip">httpx</span></div>
+    </div>
+    <div class="tool-group">
+      <h4>Content discovery</h4>
+      <div class="chip-row">
+        <span class="tool-chip">ffuf</span><span class="tool-chip">dirb</span><span class="tool-chip">gau</span><span class="tool-chip">waybackurls</span>
+      </div>
+    </div>
+    <div class="tool-group">
+      <h4>Parameter / endpoint discovery</h4>
+      <div class="chip-row"><span class="tool-chip">arjun</span><span class="tool-chip">gf</span></div>
+    </div>
+    <div class="tool-group">
+      <h4>Vulnerability scanning</h4>
+      <div class="chip-row">
+        <span class="tool-chip">nmap</span><span class="tool-chip">nikto</span><span class="tool-chip">sqlmap (enumeration-only)</span><span class="tool-chip">wafw00f</span><span class="tool-chip">xsstrike</span><span class="tool-chip">oralyzer</span><span class="tool-chip">dalfox</span>
+      </div>
+    </div>
+    <div class="tool-group">
+      <h4>Screenshots</h4>
+      <div class="chip-row"><span class="tool-chip">EyeWitness</span></div>
+    </div>
+    <div class="tool-group">
+      <h4>Exposed source control</h4>
+      <div class="chip-row"><span class="tool-chip">git-dumper</span></div>
+    </div>
+    <div class="tool-group" style="margin-bottom:0;">
+      <h4>AI triage</h4>
+      <div class="chip-row"><span class="tool-chip">Ollama — local, offline</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="brand" style="margin-bottom:12px;"><span class="prompt">&gt;</span> SentinelAI</div>
+      <p class="footer-brand-desc">A beginner-friendly, open-source recon and vulnerability scanning console — for systems you own or are authorized to test.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Project</h4>
+      <a href="about.html">About</a>
+      <a href="features.html">Features</a>
+      <a href="faq.html">Safety &amp; FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get started</h4>
+      <a href="install.html">Installation guide</a>
+      <a href="download.html">Download</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="faq.html#authorization">Authorized-use policy</a>
+      <a href="faq.html#disclosure">Responsible disclosure</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="mono scope-line">authorized_use_only --enforced --local-ai</span>
+    <span class="mono">© 2026 SentinelAI. Open-source security tooling.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

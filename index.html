@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SentinelAI — Recon, AI triage &amp; vulnerability scanning</title>
+<meta name="description" content="SentinelAI is a beginner-friendly desktop app for non-destructive recon, local AI triage, and vulnerability scanning — built for authorized security testing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="prompt">&gt;</span> SentinelAI<span class="cursor"></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active" data-idx="01">Home</a></li>
+      <li><a href="about.html" data-idx="02">About</a></li>
+      <li><a href="features.html" data-idx="03">Features</a></li>
+      <li><a href="install.html" data-idx="04">Installation</a></li>
+      <li><a href="download.html" data-idx="05">Download</a></li>
+      <li><a href="faq.html" data-idx="06">Safety &amp; FAQ</a></li>
+    </ul>
+    <div class="nav-cta">
+      <span class="status-chip"><span class="dot"></span>local-ai · offline-first</span>
+      <a href="download.html" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span class="full">Download</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="container hero">
+  <div>
+    <span class="eyebrow">open-source · authorized-use security console</span>
+    <h1>Recon to report,<br>one console, one click.</h1>
+    <p class="lead" style="margin-top:18px;">
+      SentinelAI chains recon, local AI triage, and non-destructive vulnerability scanning into
+      a single run — then ranks every asset it finds so you know exactly where to look first.
+      <span class="mono" style="color:var(--accent);">No cloud AI. No data leaves your machine.</span>
+    </p>
+    <div class="hero-actions">
+      <a href="SentinelAI.zip" class="btn btn-primary btn-lg" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download SentinelAI.zip
+      </a>
+      <a href="install.html" class="btn btn-ghost btn-lg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        Installation guide
+      </a>
+    </div>
+    <div class="hero-meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Linux · Kali / Debian / Ubuntu</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Non-destructive by default</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Scope confirmation enforced</span>
+    </div>
+  </div>
+
+  <!-- Signature visual: live mock of the Target Tree tab -->
+  <div class="terminal">
+    <div class="terminal-bar">
+      <span class="terminal-dot r"></span><span class="terminal-dot y"></span><span class="terminal-dot g"></span>
+      <span class="terminal-title">Target Tree — corp-example.com</span>
+      <span class="terminal-live"><span class="dot"></span>LIVE</span>
+    </div>
+    <div class="terminal-body">
+      <div class="tree-mock">
+        <div class="tree-row"><span class="asset">/api/internal/v1/export <span class="dim">— arjun: debug=1</span></span><span class="pill pill-critical">critical</span></div>
+        <div class="tree-row"><span class="asset">staging.corp-example.com <span class="dim">— git-dumper: .git exposed</span></span><span class="pill pill-critical">critical</span></div>
+        <div class="tree-row"><span class="asset">app.corp-example.com/login <span class="dim">— gf: xss pattern</span></span><span class="pill pill-high">high</span></div>
+        <div class="tree-row"><span class="asset">cdn.corp-example.com <span class="dim">— wafw00f: no WAF detected</span></span><span class="pill pill-medium">medium</span></div>
+        <div class="tree-row"><span class="asset">status.corp-example.com <span class="dim">— nikto: banner disclosure</span></span><span class="pill pill-low">low</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURE HIGHLIGHTS ============ -->
+<section class="section container">
+  <div class="ascii-divider">// -------------------------------------------------------------------</div>
+  <div class="section-head">
+    <span class="eyebrow">what it does</span>
+    <h2>Six tabs. One assessment, start to finish.</h2>
+    <p>Scope in, Target Tree out — with everything in between visible and logged.</p>
+  </div>
+  <div class="grid grid-4">
+    <div class="card">
+      <div class="card-top">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      </div>
+      <h3>1-click full assessment</h3>
+      <p>Confirm scope, hit "🚀 Start Full Assessment," and recon → AI triage → vuln scan → report runs unattended.</p>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+      </div>
+      <h3>Batch scanning</h3>
+      <p>Queue 1–20 target domains in one run, each with its own workspace, findings, and report.</p>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+      </div>
+      <h3>Ranked Target Tree</h3>
+      <p>Every subdomain, endpoint, and secret auto-ranked CRITICAL → LOW, filterable and searchable.</p>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></div>
+      </div>
+      <h3>One choke-point safety</h3>
+      <p>Every shell command routes through core/safety.py — no module can bypass it by shelling out directly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOW STRIP ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">the pipeline</span>
+      <h2>Recon → AI Triage → Vuln Scan → Report</h2>
+      <p>Tracked stage by stage on the Recon Pipeline &amp; Logs tab, with a live log feed underneath.</p>
+    </div>
+    <div class="terminal" style="max-width:760px;">
+      <div class="terminal-bar">
+        <span class="terminal-dot r"></span><span class="terminal-dot y"></span><span class="terminal-dot g"></span>
+        <span class="terminal-title">sentinel.sh — full assessment (target 2/5)</span>
+        <span class="terminal-live"><span class="dot"></span>RUNNING</span>
+      </div>
+      <div class="terminal-body">
+        <div class="p">./sentinel.sh --target corp-example.com</div>
+        <div class="out">[1/4] recon       subfinder, amass, assetfinder, httpx…</div>
+        <div class="out">[1/4] recon       ffuf, gau, waybackurls, arjun, gf…</div>
+        <div class="ok">[1/4] recon       ✓ 214 assets discovered</div>
+        <div class="out">[2/4] ai triage    local Ollama model scoring findings…</div>
+        <div class="ok">[2/4] ai triage    ✓ ranked CRITICAL → LOW</div>
+        <div class="out">[3/4] vuln scan    nmap, nikto, wafw00f, dalfox, xsstrike…</div>
+        <div class="out">[3/4] vuln scan    sqlmap --dbs (enumeration-only)…</div>
+        <div class="out">[4/4] report       writing HTML + PDF, saving manifest…</div>
+        <div class="ok">✓ target 2/5 complete — 3 critical, 5 high, 11 medium, 4 low</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="brand" style="margin-bottom:12px;"><span class="prompt">&gt;</span> SentinelAI</div>
+      <p class="footer-brand-desc">A beginner-friendly, open-source recon and vulnerability scanning console — for systems you own or are authorized to test.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Project</h4>
+      <a href="about.html">About</a>
+      <a href="features.html">Features</a>
+      <a href="faq.html">Safety &amp; FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get started</h4>
+      <a href="install.html">Installation guide</a>
+      <a href="download.html">Download</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="faq.html#authorization">Authorized-use policy</a>
+      <a href="faq.html#disclosure">Responsible disclosure</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="mono scope-line">authorized_use_only --enforced --local-ai</span>
+    <span class="mono">© 2026 SentinelAI. Open-source security tooling.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

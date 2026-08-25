@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety &amp; FAQ — SentinelAI</title>
+<meta name="description" content="SentinelAI's authorization requirement, non-destructive scanning approach, safety.py enforcement, and responsible disclosure ethos, answered.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="prompt">&gt;</span> SentinelAI<span class="cursor"></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-idx="01">Home</a></li>
+      <li><a href="about.html" data-idx="02">About</a></li>
+      <li><a href="features.html" data-idx="03">Features</a></li>
+      <li><a href="install.html" data-idx="04">Installation</a></li>
+      <li><a href="download.html" data-idx="05">Download</a></li>
+      <li><a href="faq.html" class="active" data-idx="06">Safety &amp; FAQ</a></li>
+    </ul>
+    <div class="nav-cta">
+      <span class="status-chip"><span class="dot"></span>local-ai · offline-first</span>
+      <a href="download.html" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span class="full">Download</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="container page-hero">
+  <span class="eyebrow">safety &amp; faq</span>
+  <h1>Read this before you scan anything.</h1>
+  <p class="lead">SentinelAI is built around one non-negotiable rule: you only point it at systems you're authorized to test. Here's what that means in practice, and how it's enforced.</p>
+</section>
+
+<section class="section container" style="max-width:820px;">
+
+  <div class="faq-item open" id="authorization">
+    <button class="faq-q">
+      What counts as "authorized"?
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="faq-a"><div class="faq-a-inner">
+      A system you own outright, or one you have explicit written permission to test — a signed pentest engagement, or a bug bounty program that lists the target as in-scope. A program's general existence isn't enough on its own; check the specific scope and rules of engagement before you scan. SentinelAI's Scope &amp; Authorization tab asks you to confirm this before every run, but that confirmation is on you to make truthfully — the tool can't verify your legal authorization for you.
+    </div></div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q">
+      How is scanning "non-destructive"?
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="faq-a"><div class="faq-a-inner">
+      Scan modules are chosen and configured for detection, not exploitation. The clearest example is sqlmap: SentinelAI only ever runs it in <code>--dbs</code> mode — database enumeration, not data extraction or write access. That said, "non-destructive" describes intent and configuration, not a hard guarantee against every possible target's fragility, which is another reason authorization and scope matter before you start.
+    </div></div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q">
+      Where exactly is safety enforced in the code?
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="faq-a"><div class="faq-a-inner">
+      In <code>core/safety.py</code>, at a single choke point: <code>check_command()</code>. Every shell command the app ever runs — from the recon engine, the vuln scanner, or any future module — passes through it before reaching a shell. There's no second path that shells out directly, so a new module can't accidentally bypass the check. On top of that, a regex-based forbidden-pattern blocklist rejects destructive commands outright, and sqlmap specifically gets two independent layers: a forbidden-substrings blocklist plus a positive allowlist requiring every flag to be pre-approved. See the <a href="about.html" style="color:var(--accent);">About page</a> for the full breakdown.
+    </div></div>
+  </div>
+
+  <div class="faq-item" id="disclosure">
+    <button class="faq-q">
+      What's the responsible disclosure ethos here?
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="faq-a"><div class="faq-a-inner">
+      If SentinelAI surfaces a finding on a system you're authorized to test, report it through the proper channel — the bug bounty program's submission process, or your engagement's agreed reporting path — rather than disclosing it publicly first or probing further outside scope. The Findings &amp; Reports tab and Report History's JSON manifests are meant to make that reporting step easier, not to be a trophy to post elsewhere.
+    </div></div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q">
+      Does any target data leave my machine?
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="faq-a"><div class="faq-a-inner">
+      AI triage runs through a locally-hosted Ollama model — no target data, discovered assets, or findings get sent to a third-party cloud AI API. Recon and scanning naturally reach out to the targets you specify (that's how recon works), but the AI reasoning step itself stays on your machine.
+    </div></div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q">
+      Is SentinelAI good for beginners?
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="faq-a"><div class="faq-a-inner">
+      Yes — that's a design goal, not an afterthought. The GUI means no command-line flags to memorize to get started, "Check My Setup" diagnoses environment problems in plain language, and the Target Tree explains why an asset was ranked the way it was rather than just dumping raw scanner output.
+    </div></div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q">
+      What happens if I scan something out of scope by mistake?
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="faq-a"><div class="faq-a-inner">
+      The authorization confirmation step exists specifically to make you double-check the target and scope before a run starts — read it carefully rather than clicking through it. If you do end up scanning something out of scope, the tool's guardrails don't undo that; treat it the same way you'd treat any accidental out-of-scope testing under the relevant program's or engagement's rules, and disclose the mistake per their process.
+    </div></div>
+  </div>
+
+</section>
+
+<section class="section section-alt">
+  <div class="container" style="max-width:820px;">
+    <div class="callout callout-warn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div>
+        <h4>Legal disclaimer</h4>
+        <p>SentinelAI is provided as an open-source tool for authorized security testing and educational use. You are solely responsible for ensuring you have legal authorization before scanning any system. Unauthorized scanning or access to computer systems may violate the Computer Fraud and Abuse Act (or equivalent laws in your jurisdiction) and can carry civil or criminal penalties. The authors and contributors are not liable for misuse of this tool.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="brand" style="margin-bottom:12px;"><span class="prompt">&gt;</span> SentinelAI</div>
+      <p class="footer-brand-desc">A beginner-friendly, open-source recon and vulnerability scanning console — for systems you own or are authorized to test.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Project</h4>
+      <a href="about.html">About</a>
+      <a href="features.html">Features</a>
+      <a href="faq.html">Safety &amp; FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get started</h4>
+      <a href="install.html">Installation guide</a>
+      <a href="download.html">Download</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="faq.html#authorization">Authorized-use policy</a>
+      <a href="faq.html#disclosure">Responsible disclosure</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="mono scope-line">authorized_use_only --enforced --local-ai</span>
+    <span class="mono">© 2026 SentinelAI. Open-source security tooling.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
